@@ -1,0 +1,10 @@
+; Site başına Horizon işçisi (Forge/Ploi "Daemon" olarak tanımlanır). {SITE}, {SITE_PATH}, {USER} doldurun.
+[program:horizon-{SITE}]
+process_name=%(program_name)s
+command=php {SITE_PATH}/current/artisan horizon
+autostart=true
+autorestart=true
+user={USER}
+redirect_stderr=true
+stdout_logfile={SITE_PATH}/shared/storage/logs/horizon.log
+stopwaitsecs=360

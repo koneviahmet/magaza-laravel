@@ -1,0 +1,80 @@
+# Çekirdek sürümünü sitelere halka halka dağıtır (docs/DEPLOY.md).
+# deploy/sites.json (örnek: deploy/sites.example.json) siteleri ve halkalarını tanımlar; her site bir GitHub Environment'tır
+# (gizli değerler: SSH_HOST, SSH_USER, SSH_KEY, SITE_PATH, SITE_URL, REPO; isteğe bağlı RELOAD_FPM). Environment'a
+# "required reviewers" eklenirse her site için onay istenir.
+name: Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Dağıtılacak dal veya etiket (örn. v1.0.0)
+        required: true
+        default: main
+      ring:
+        description: Halka (1 = pilot, 2 = kalan siteler)
+        required: true
+        type: choice
+        options: ['1', '2']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-ring-${{ inputs.ring }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      sites: ${{ steps.sites.outputs.sites }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - id: sites
+        run: |
+          test -f deploy/sites.json || { echo "deploy/sites.json yok (örnek: deploy/sites.example.json)"; exit 1; }
+          echo "sites=$(jq -c --arg ring '${{ inputs.ring }}' '[.sites[] | select((.ring|tostring) == $ring)]' deploy/sites.json)" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: plan
+    if: needs.plan.outputs.sites != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      max-parallel: 1        # siteler sırayla; biri başarısız olursa kalanlar başlamaz
+      fail-fast: true
+      matrix:
+        site: ${{ fromJson(needs.plan.outputs.sites) }}
+    environment: ${{ matrix.site.environment }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - name: SSH anahtarı
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "${{ secrets.SSH_KEY }}" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -H "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts
+      - name: Dağıt (${{ matrix.site.code }})
+        run: |
+          ssh -i ~/.ssh/id_deploy "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}" \
+            "SITE_PATH='${{ secrets.SITE_PATH }}' REPO='${{ secrets.REPO }}' BRANCH='${{ inputs.ref }}' RELOAD_FPM='${{ secrets.RELOAD_FPM }}' bash -s" < deploy/deploy.sh
+      - name: Sağlık kontrolü
+        run: |
+          for i in 1 2 3 4 5 6; do
+            curl -fsS --max-time 10 "${{ secrets.SITE_URL }}/up" && exit 0
+            sleep 10
+          done
+          echo "Sağlık kontrolü başarısız"; exit 1
+      - name: Denetim (store:doctor)
+        run: |
+          ssh -i ~/.ssh/id_deploy "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}" "cd '${{ secrets.SITE_PATH }}/current' && php artisan store:doctor"
+      - name: Duman testi
+        run: bash deploy/smoke.sh "${{ secrets.SITE_URL }}"
+      - name: Başarısızsa geri al
+        if: failure()
+        run: |
+          ssh -i ~/.ssh/id_deploy "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}" \
+            "SITE_PATH='${{ secrets.SITE_PATH }}' RELOAD_FPM='${{ secrets.RELOAD_FPM }}' bash -s rollback" < deploy/deploy.sh

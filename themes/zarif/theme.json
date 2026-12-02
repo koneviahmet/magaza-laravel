@@ -1,0 +1,43 @@
+{
+  "name": "Zarif",
+  "slug": "zarif",
+  "version": "1.0.0",
+  "parent": "sade",
+  "description": "Klasik ve lüks görünüm: fildişi zemin, ceviz ve eski altın tonları, serif başlıklar.",
+  "author": "Çekirdek ekip",
+  "assets": { "css": "assets/css/theme.css" },
+  "fonts": [
+    { "family": "Cormorant Garamond", "role": "heading" }
+  ],
+  "settings": {
+    "colors": {
+      "fields": {
+        "primary":    { "type": "color", "default": "#5b3a22", "label": "Ana renk (ceviz)", "token": "--color-primary" },
+        "accent":     { "type": "color", "default": "#7d5f1e", "label": "Vurgu (eski altın)", "token": "--color-accent" },
+        "background": { "type": "color", "default": "#fbf8f3", "label": "Arka plan (fildişi)", "token": "--color-background" },
+        "surface":    { "type": "color", "default": "#f3ede3", "label": "Kart / bölüm zemini", "token": "--color-surface" },
+        "foreground": { "type": "color", "default": "#2b211a", "label": "Yazı rengi", "token": "--color-foreground" }
+      }
+    },
+    "typography": {
+      "fields": {
+        "heading_font": { "type": "font", "default": "Cormorant Garamond", "label": "Başlık yazı tipi", "token": "--font-heading" }
+      }
+    },
+    "layout": {
+      "fields": {
+        "radius":       { "type": "select", "options": ["none", "sm", "md", "lg"], "default": "sm", "label": "Köşe yuvarlaklığı", "token": "--radius-base", "map": { "none": "0", "sm": "0.125rem", "md": "0.375rem", "lg": "0.75rem" } },
+        "product_grid": { "type": "select", "options": [2, 3, 4], "default": 3, "label": "Masaüstünde satır başına ürün" },
+        "header_style": { "type": "select", "options": ["left", "centered"], "default": "centered", "label": "Logo konumu" }
+      }
+    }
+  },
+  "default_layout": {
+    "home": [
+      { "type": "hero", "settings": { "title": "Zamansız bir zarafet", "subtitle": "Usta ellerden, nesilden nesile aktarılan tesbihler.", "button_text": "Koleksiyon", "button_url": "/ara" } },
+      { "type": "featured-products", "settings": { "title": "Seçkin parçalar", "limit": 6 } },
+      { "type": "category-showcase", "settings": { "title": "Koleksiyonlar", "limit": 6 } },
+      { "type": "usp", "settings": {} }
+    ]
+  }
+}

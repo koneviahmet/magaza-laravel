@@ -1,0 +1,13 @@
+{
+  "name": "İki sütunlu açılış",
+  "description": "Solda metin, sağda görsel",
+  "icon": "heroicon-o-view-columns",
+  "regions": ["home"],
+  "settings": {
+    "title": { "type": "text", "label": "Başlık", "max": 120 },
+    "text": { "type": "textarea", "label": "Metin", "max": 400 },
+    "image": { "type": "image", "label": "Görsel" },
+    "button_text": { "type": "text", "label": "Buton", "max": 40 },
+    "button_url": { "type": "url", "label": "Bağlantı", "default": "/ara" }
+  }
+}

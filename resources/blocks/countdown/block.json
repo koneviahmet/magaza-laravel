@@ -1,0 +1,26 @@
+{
+  "name": "Geri sayım",
+  "description": "Kampanya bitişine geri sayım; süre dolunca gizlenir",
+  "icon": "heroicon-o-clock",
+  "settings": {
+    "title": {
+      "type": "text",
+      "label": "Başlık",
+      "max": 120,
+      "default": "Kampanya bitiyor"
+    },
+    "ends_at": {
+      "type": "datetime",
+      "label": "Bitiş"
+    },
+    "button_text": {
+      "type": "text",
+      "label": "Buton",
+      "max": 40
+    },
+    "button_url": {
+      "type": "url",
+      "label": "Bağlantı"
+    }
+  }
+}

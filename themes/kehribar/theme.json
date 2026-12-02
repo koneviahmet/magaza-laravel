@@ -1,0 +1,43 @@
+{
+  "name": "Kehribar",
+  "slug": "kehribar",
+  "version": "1.0.0",
+  "parent": "sade",
+  "description": "Sıcak bal tonları, iki sütunlu açılış ve taksit ipucu. Yalnızca tema sistemi v2 ile yazıldı: bölgeler, bloklar, kancalar, şablonlar.",
+  "author": "Çekirdek ekip",
+  "requires": { "core": "^1.0" },
+  "assets": { "css": "assets/css/theme.css" },
+  "settings": {
+    "colors": {
+      "fields": {
+        "primary": { "type": "color", "default": "#9a3412", "label": "Ana renk (kehribar)", "token": "--color-primary" },
+        "accent": { "type": "color", "default": "#b45309", "label": "Vurgu (bal)", "token": "--color-accent" },
+        "background": { "type": "color", "default": "#fffbf5", "label": "Arka plan", "token": "--color-background" },
+        "surface": { "type": "color", "default": "#fdf2e3", "label": "Kart zemini", "token": "--color-surface" }
+      }
+    },
+    "promo": {
+      "label": "Taksit ipucu",
+      "fields": {
+        "installments": { "type": "select", "options": [0, 3, 6, 9], "default": 6, "label": "Ürün sayfasında gösterilecek taksit (0 = gizle)" }
+      }
+    }
+  },
+  "regions": {
+    "announcement_bar": "Duyuru şeridi (en üst)"
+  },
+  "menus": {
+    "social": "Sosyal bağlantılar"
+  },
+  "templates": {
+    "page": { "landing": "Açılış sayfası (tam genişlik, başlıksız)" }
+  },
+  "default_layout": {
+    "home": [
+      { "type": "hero-split", "settings": { "title": "Doğanın ışığı, ustanın elinde", "text": "Baltık kehribarından el işçiliği tesbihler.", "button_text": "Koleksiyon", "button_url": "/ara" } },
+      { "type": "usp", "settings": {} },
+      { "type": "featured-products", "settings": { "title": "Seçkiler", "limit": 8 } },
+      { "type": "newsletter", "settings": {} }
+    ]
+  }
+}

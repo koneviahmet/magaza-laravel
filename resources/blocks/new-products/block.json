@@ -1,0 +1,19 @@
+{
+  "name": "Yeni gelenler",
+  "icon": "heroicon-o-clock",
+  "settings": {
+    "title": {
+      "type": "text",
+      "label": "Başlık",
+      "max": 120,
+      "default": "Yeni gelenler"
+    },
+    "limit": {
+      "type": "number",
+      "label": "Ürün sayısı",
+      "min": 1,
+      "max": 24,
+      "default": 8
+    }
+  }
+}

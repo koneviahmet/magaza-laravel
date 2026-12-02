@@ -1,0 +1,20 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource/cormorant-garamond/500.css';
+@import '@fontsource/cormorant-garamond/600.css';
+@import '@fontsource/cormorant-garamond/500-italic.css';
+@import '../../../../resources/css/theme-core.css';
+
+@source '../../views';
+
+/* Zarif derleme varsayılanları (yönetici ayarları runtime'da ezer). */
+@theme {
+    --color-background: #fbf8f3;
+    --color-surface: #f3ede3;
+    --color-foreground: #2b211a;
+    --color-muted: #6b5a4a;
+    --color-border: #e4d9c8;
+    --color-primary: #5b3a22;
+    --color-accent: #7d5f1e;
+    --font-heading: 'Cormorant Garamond', ui-serif, Georgia, serif;
+    --radius-base: 0.125rem;
+}

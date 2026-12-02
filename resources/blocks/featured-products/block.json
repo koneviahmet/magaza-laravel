@@ -1,0 +1,19 @@
+{
+  "name": "Öne çıkan ürünler",
+  "icon": "heroicon-o-star",
+  "settings": {
+    "title": {
+      "type": "text",
+      "label": "Başlık",
+      "max": 120,
+      "default": "Öne çıkanlar"
+    },
+    "limit": {
+      "type": "number",
+      "label": "Ürün sayısı",
+      "min": 1,
+      "max": 24,
+      "default": 8
+    }
+  }
+}

@@ -1,0 +1,56 @@
+# Ortam ve gizli anahtarlar
+.env
+.env.*
+!.env.example
+auth.json
+
+# Bağımlılıklar
+/vendor/
+/node_modules/
+
+# Laravel
+/public/build/
+/public/css/filament
+/public/hot
+/public/js/filament
+/public/storage
+/storage/*.key
+# storage/: klasör başına .gitignore dosyalarıyla (yüklemeler, özel dosyalar, yedekler, oturum/önbellek, loglar depoya girmez).
+/storage/pail
+/bootstrap/cache/*.php
+.phpunit.result.cache
+/.phpunit.cache
+
+# IDE / sistem
+.DS_Store
+.idea/
+.vscode/
+*.log
+.claude/settings.local.json
+
+# Laravel iskeletinden
+.env.backup
+.env.production
+.phpactor.json
+/.codex
+/.cursor/
+/.nova
+/.zed
+/public/fonts-manifest.dev.json
+/public/fonts/filament
+_ide_helper.php
+Homestead.json
+Homestead.yaml
+Thumbs.db
+/database/*.sqlite
+
+# Test/CI çıktıları
+/.lighthouseci/
+/coverage.xml
+/coverage.txt
+/coverage/
+
+
+# Playwright (CI)
+/playwright-report/
+/test-results/

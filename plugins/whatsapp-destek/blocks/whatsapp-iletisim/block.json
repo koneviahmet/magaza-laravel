@@ -1,0 +1,10 @@
+{
+  "name": "WhatsApp iletişim kutusu",
+  "description": "Başlık, metin ve WhatsApp düğmesi (numara eklenti ayarından)",
+  "icon": "heroicon-o-chat-bubble-left-right",
+  "settings": {
+    "title": { "type": "text", "label": "Başlık", "max": 120, "default": "Sorunuz mu var?" },
+    "text": { "type": "textarea", "label": "Metin", "max": 400, "default": "Size uygun tesbihi birlikte seçelim." },
+    "button_text": { "type": "text", "label": "Düğme", "max": 40, "default": "WhatsApp'tan yazın" }
+  }
+}

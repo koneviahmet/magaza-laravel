@@ -1,0 +1,76 @@
+# Gecelik (23:00 UTC = 02:00 TRT) ve elle: yeni güvenlik uyarıları ve Lighthouse performans/erişilebilirlik bütçesi.
+name: Nightly
+
+on:
+  schedule:
+    - cron: '0 23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Yeni güvenlik uyarıları
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.6'
+          coverage: none
+      - uses: ramsey/composer-install@v3
+      - run: composer audit --locked --abandoned=report
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm audit --audit-level=moderate
+
+  lighthouse:
+    name: Lighthouse (mobil)
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: tesbih
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -proot" --health-interval=10s --health-timeout=5s --health-retries=10
+      redis:
+        image: redis:7
+        ports: ['6379:6379']
+    env:
+      APP_ENV: local
+      APP_DEBUG: 'false'
+      DB_HOST: 127.0.0.1
+      DB_DATABASE: tesbih
+      DB_USERNAME: root
+      DB_PASSWORD: root
+      REDIS_CLIENT: phpredis
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.6'
+          extensions: mbstring, intl, bcmath, gd, pdo_mysql, zip, exif, redis
+          coverage: none
+      - uses: ramsey/composer-install@v3
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci && npm run build
+      - run: |
+          cp .env.example .env
+          php artisan key:generate
+          php artisan migrate --seed --force
+          php artisan optimize
+          php artisan serve --port=8000 > /dev/null 2>&1 &
+          sleep 3
+      - uses: treosh/lighthouse-ci-action@v12
+        with:
+          configPath: ./lighthouserc.json
+          uploadArtifacts: true

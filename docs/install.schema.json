@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "install.schema.json",
+  "title": "Mağaza kurulum yapılandırması",
+  "description": "php artisan store:install --config=install.json ve POST /kurulum/api/install için girdi (docs/INSTALL.md). Gizli değerler dosyada değil ortam değişkeninde: *_env alanı değişken adını verir. Kurulum API'sinde 'password' alanı doğrudan da verilebilir.",
+  "type": "object",
+  "required": ["site", "admin"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "site": {
+      "type": "object",
+      "required": ["name", "code", "url", "prefix"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "maxLength": 100, "examples": ["Tesbih Mağazası"] },
+        "code": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,19}$", "description": "Site kodu: sites/{code}, önbellek/oturum önekleri", "examples": ["tesbih"] },
+        "url": { "type": "string", "format": "uri", "description": "Canlıda https:// ile başlamalı", "examples": ["https://www.ornek.com"] },
+        "currency": { "type": "string", "enum": ["TRY", "USD", "EUR", "GBP"], "default": "TRY" },
+        "locales": { "oneOf": [{ "type": "string", "pattern": "^[a-z]{2}(,[a-z]{2})*$" }, { "type": "array", "items": { "type": "string", "pattern": "^[a-z]{2}$" } }], "default": "tr" },
+        "prefix": { "type": "string", "pattern": "^[A-Z0-9]{2,6}$", "description": "Sipariş numarası öneki", "examples": ["TSB"] }
+      }
+    },
+    "theme": { "type": "string", "default": "sade", "description": "themes/ altındaki tema (sade, zarif, …)" },
+    "admin": {
+      "type": "object",
+      "required": ["name", "email", "path"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "format": "email" },
+        "path": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,40}$", "description": "Yönetim paneli yolu; tahmin edilmesi zor olmalı" },
+        "password_env": { "type": "string", "description": "Parolayı tutan ortam değişkeni (en az 12 karakter, büyük-küçük harf, rakam). Verilmezse tek kullanımlık şifre belirleme bağlantısı üretilir." },
+        "password": { "type": "string", "description": "Yalnızca kurulum API'sinde; dosyaya yazmayın." }
+      }
+    },
+    "database": {
+      "type": "object",
+      "description": "Verilmezse .env'deki DB_* kullanılır.",
+      "required": ["host", "database", "username"],
+      "additionalProperties": false,
+      "properties": {
+        "host": { "type": "string", "default": "127.0.0.1" },
+        "port": { "type": "integer", "default": 3306 },
+        "database": { "type": "string", "pattern": "^[A-Za-z0-9_]{1,64}$" },
+        "username": { "type": "string" },
+        "password_env": { "type": "string", "examples": ["DB_PASSWORD"] },
+        "password": { "type": "string" },
+        "create": { "type": "boolean", "default": false, "description": "Yoksa oluştur (yetki gerekir)" },
+        "allow_nonempty": { "type": "boolean", "default": false, "description": "Dolu veritabanına kurmaya izin ver" }
+      }
+    },
+    "redis": {
+      "type": ["object", "null"],
+      "description": "null ya da verilmezse: oturum/önbellek dosyada, kuyruk veritabanında.",
+      "additionalProperties": false,
+      "properties": {
+        "host": { "type": "string", "default": "127.0.0.1" },
+        "port": { "type": "integer", "default": 6379 },
+        "password_env": { "type": "string" },
+        "password": { "type": "string" }
+      }
+    },
+    "mail": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "host": { "type": "string" },
+        "port": { "type": "integer", "default": 587 },
+        "username": { "type": "string" },
+        "password_env": { "type": "string" },
+        "password": { "type": "string" },
+        "encryption": { "type": "string", "enum": ["tls", "ssl"] },
+        "from": { "type": "string", "format": "email" }
+      }
+    },
+    "turnstile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "site_key": { "type": "string" },
+        "secret_env": { "type": "string" },
+        "secret": { "type": "string" }
+      }
+    },
+    "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "demo": { "type": "boolean", "default": false, "description": "Demo katalog (canlıda önerilmez)" },
+        "categories": { "type": "boolean", "default": false, "description": "sites/{code}/catalog/categories.php varsa kategori ağacını yükle" }
+      }
+    }
+  }
+}

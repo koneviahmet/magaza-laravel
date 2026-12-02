@@ -1,0 +1,19 @@
+# Haftalık bağımlılık güncellemeleri (gruplanmış PR'lar).
+version: 2
+updates:
+  - package-ecosystem: composer
+    directory: /
+    schedule: { interval: weekly, day: monday }
+    groups:
+      laravel: { patterns: ['laravel/*', 'filament/*', 'livewire/*'] }
+      dev: { dependency-type: development }
+    open-pull-requests-limit: 5
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly, day: monday }
+    groups:
+      frontend: { patterns: ['*'] }
+    open-pull-requests-limit: 3
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }

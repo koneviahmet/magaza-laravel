@@ -1,0 +1,11 @@
+@import '@fontsource-variable/inter';
+@import '../../../../resources/css/theme-core.css';
+@source '../../views';
+@source '../../blocks';
+
+@theme {
+    --color-primary: #9a3412;
+    --color-accent: #b45309;
+    --color-background: #fffbf5;
+    --color-surface: #fdf2e3;
+}

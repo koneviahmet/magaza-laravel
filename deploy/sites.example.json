@@ -1,0 +1,6 @@
+{
+  "_açıklama": "Dağıtım halkaları: önce ring 1 (pilot), sağlık kontrolü geçerse ring 2. Her site GitHub'da bir Environment (gizli değerler: SSH_HOST, SSH_USER, SSH_KEY, SITE_PATH, SITE_URL, REPO).",
+  "sites": [
+    { "code": "tesbih", "environment": "tesbih-production", "ring": 1 }
+  ]
+}

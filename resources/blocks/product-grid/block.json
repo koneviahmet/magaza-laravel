@@ -1,0 +1,36 @@
+{
+  "name": "Ürün ızgarası",
+  "description": "Kategori, öne çıkan, yeni ya da indirimli ürünler",
+  "icon": "heroicon-o-squares-plus",
+  "cache": 300,
+  "settings": {
+    "title": {
+      "type": "text",
+      "label": "Başlık",
+      "max": 120,
+      "default": ""
+    },
+    "source": {
+      "type": "select",
+      "label": "Kaynak",
+      "options": {
+        "featured": "Öne çıkanlar",
+        "new": "Yeni gelenler",
+        "sale": "İndirimdekiler",
+        "category": "Kategori"
+      },
+      "default": "featured"
+    },
+    "category": {
+      "type": "category",
+      "label": "Kategori (kaynak: kategori)"
+    },
+    "limit": {
+      "type": "number",
+      "label": "Ürün sayısı",
+      "min": 1,
+      "max": 24,
+      "default": 8
+    }
+  }
+}

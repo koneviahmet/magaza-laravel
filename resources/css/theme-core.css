@@ -1,0 +1,76 @@
+/*
+ * Tüm temaların ortak çekirdeği. Tema CSS'i bunu içe aktarır, sonra kendi
+ * @source ve @theme varsayılanlarını ekler. Yönetici ayarları runtime'da
+ * katmansız :root{...} bloğuyla (@themeTokens) bu varsayılanları ezer.
+ */
+@import 'tailwindcss';
+
+@source '../../app/Livewire';
+@source '../../themes/sade/views';
+@source '../blocks';
+@source '../../plugins'; /* depo içi eklentilerin görünümleri ve blokları (Faz 22) */
+
+@theme {
+    --color-*: initial;
+    --color-background: #ffffff;
+    --color-surface: #f7f7f5;
+    --color-foreground: #1c1917;
+    --color-muted: #57534e;
+    --color-border: #e7e5e4;
+    --color-primary: #292524;
+    --color-on-primary: #ffffff;
+    --color-accent: #b45309;
+    --color-focus: #2563eb;
+    --color-success: #15803d;
+    --color-warning: #a16207;
+    --color-danger: #b91c1c;
+    --color-white: #ffffff;
+    --color-black: #000000;
+    --color-transparent: transparent;
+
+    --font-body: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-heading: var(--font-body);
+
+    --radius-base: 0.375rem;
+    --radius-card: calc(var(--radius-base) * 1.5);
+    --radius-button: var(--radius-base);
+}
+
+/* Türetilmiş tonlar: runtime'da değişen kaynak renge bağlı kalsın diye inline. */
+@theme inline {
+    --color-primary-soft: color-mix(in oklab, var(--color-primary) 10%, var(--color-background));
+    --color-primary-hover: color-mix(in oklab, var(--color-primary) 85%, black);
+    --color-accent-soft: color-mix(in oklab, var(--color-accent) 12%, var(--color-background));
+}
+
+@layer base {
+    html {
+        font-family: var(--font-body);
+        font-size: var(--text-base-size, 16px);
+        background: var(--color-background);
+        color: var(--color-foreground);
+        -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4 { font-family: var(--font-heading); }
+    :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+    [x-cloak] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+}
+
+@layer components {
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: var(--radius-button); padding: .75rem 1.25rem; font-weight: 600; transition: background-color .15s; }
+    .btn-primary { background: var(--color-primary); color: var(--color-on-primary); }
+    .btn-primary:hover { background: var(--color-primary-hover); }
+    .btn-primary:disabled { opacity: .55; cursor: not-allowed; }
+    .btn-outline { border: 1px solid var(--color-border); color: var(--color-foreground); }
+    .btn-outline:hover { border-color: var(--color-foreground); }
+    .prose-store p { margin: .75rem 0; line-height: 1.7; }
+    .prose-store ul { list-style: disc; padding-inline-start: 1.25rem; margin: .75rem 0; }
+    .prose-store ol { list-style: decimal; padding-inline-start: 1.25rem; margin: .75rem 0; }
+    .prose-store h2 { font-size: 1.25rem; font-weight: 600; margin: 1.25rem 0 .5rem; }
+    .prose-store h3 { font-size: 1.1rem; font-weight: 600; margin: 1rem 0 .5rem; }
+    .prose-store a { text-decoration: underline; color: var(--color-primary); }
+    .prose-store blockquote { border-inline-start: 3px solid var(--color-border); padding-inline-start: 1rem; color: var(--color-muted); }
+}

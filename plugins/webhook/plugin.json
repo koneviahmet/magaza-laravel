@@ -1,0 +1,16 @@
+{
+  "name": "Webhook bildirimleri",
+  "slug": "webhook",
+  "version": "1.0.0",
+  "description": "Sipariş ve ödeme olaylarını imzalı JSON ile kendi sisteminize (ERP, muhasebe, Zapier…) gönderir; gönderim kayıtları panelde.",
+  "author": "Çekirdek ekip",
+  "requires": { "core": "^1.0" },
+  "permissions": { "view_deliveries": "Webhook gönderimlerini gör" },
+  "settings": {
+    "url": { "type": "url", "label": "Hedef adres", "help": "Yalnızca https:// ve herkese açık adresler (iç ağ adresleri reddedilir)." },
+    "secret": { "type": "secret", "label": "İmza anahtarı", "help": "X-Tesbih-Signature: sha256=HMAC(gövde, anahtar)" },
+    "order_placed": { "type": "toggle", "label": "Sipariş alındı", "default": true },
+    "order_status": { "type": "toggle", "label": "Sipariş durumu değişti", "default": true },
+    "payment_succeeded": { "type": "toggle", "label": "Ödeme alındı", "default": false }
+  }
+}

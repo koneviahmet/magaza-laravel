@@ -1,0 +1,16 @@
+{
+  "name": "Boşluk",
+  "icon": "heroicon-o-arrows-up-down",
+  "settings": {
+    "size": {
+      "type": "select",
+      "label": "Yükseklik",
+      "options": {
+        "sm": "Küçük",
+        "md": "Orta",
+        "lg": "Büyük"
+      },
+      "default": "md"
+    }
+  }
+}

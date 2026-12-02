@@ -1,0 +1,17 @@
+{
+  "name": "Video",
+  "description": "YouTube (çerezsiz) veya Vimeo — tıklayınca yüklenir",
+  "icon": "heroicon-o-play",
+  "settings": {
+    "title": {
+      "type": "text",
+      "label": "Başlık",
+      "max": 120,
+      "default": ""
+    },
+    "url": {
+      "type": "url",
+      "label": "YouTube veya Vimeo adresi"
+    }
+  }
+}

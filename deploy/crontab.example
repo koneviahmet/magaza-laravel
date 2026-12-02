@@ -1,0 +1,2 @@
+# Site başına zamanlayıcı (Forge/Ploi "Scheduler" seçeneği bunu otomatik ekler). store:doctor cron'un çalıştığını denetler.
+* * * * * {USER} cd {SITE_PATH}/current && php artisan schedule:run >> /dev/null 2>&1

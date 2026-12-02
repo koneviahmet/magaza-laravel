@@ -1,0 +1,47 @@
+{
+  "name": "Slider",
+  "description": "Kayan görseller (en fazla 8)",
+  "icon": "heroicon-o-rectangle-stack",
+  "regions": [
+    "home",
+    "header_top",
+    "footer_top"
+  ],
+  "settings": {
+    "slides": {
+      "type": "repeater",
+      "label": "Slaytlar",
+      "max_items": 8,
+      "fields": {
+        "image": {
+          "type": "image",
+          "label": "Görsel"
+        },
+        "title": {
+          "type": "text",
+          "label": "Başlık",
+          "max": 120
+        },
+        "text": {
+          "type": "text",
+          "label": "Metin",
+          "max": 200
+        },
+        "button_text": {
+          "type": "text",
+          "label": "Buton",
+          "max": 40
+        },
+        "button_url": {
+          "type": "url",
+          "label": "Bağlantı"
+        }
+      }
+    },
+    "autoplay": {
+      "type": "toggle",
+      "label": "Otomatik geçiş (6 sn; hareket azaltma tercihinde kapalı)",
+      "default": true
+    }
+  }
+}

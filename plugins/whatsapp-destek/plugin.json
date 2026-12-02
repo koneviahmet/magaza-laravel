@@ -1,0 +1,15 @@
+{
+  "name": "WhatsApp destek",
+  "slug": "whatsapp-destek",
+  "version": "1.0.0",
+  "description": "Sayfa köşesinde WhatsApp düğmesi, ürün sayfasında \"Bu ürünü sorun\" bağlantısı ve iletişim bloğu.",
+  "author": "Çekirdek ekip",
+  "requires": { "core": "^1.0" },
+  "settings": {
+    "phone": { "type": "text", "label": "WhatsApp numarası", "max": 20, "help": "Ülke koduyla, yalnızca rakam: 905321234567" },
+    "message": { "type": "text", "label": "Hazır mesaj", "max": 200, "default": "Merhaba, bilgi almak istiyorum." },
+    "floating": { "type": "toggle", "label": "Köşe düğmesini göster", "default": true },
+    "position": { "type": "select", "label": "Düğme konumu", "options": { "right": "Sağ alt", "left": "Sol alt" }, "default": "right" },
+    "product_link": { "type": "toggle", "label": "Ürün sayfasında \"Bu ürünü sorun\"", "default": true }
+  }
+}

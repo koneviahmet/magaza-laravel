@@ -1,0 +1,17 @@
+{
+  "name": "Metin",
+  "icon": "heroicon-o-document-text",
+  "settings": {
+    "title": {
+      "type": "text",
+      "label": "Başlık",
+      "max": 120,
+      "default": ""
+    },
+    "text": {
+      "type": "textarea",
+      "label": "Metin",
+      "max": 2000
+    }
+  }
+}

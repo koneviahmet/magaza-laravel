@@ -1,0 +1,30 @@
+{
+  "name": "Karşılama (hero)",
+  "icon": "heroicon-o-sparkles",
+  "regions": [
+    "home"
+  ],
+  "settings": {
+    "title": {
+      "type": "text",
+      "label": "Başlık",
+      "max": 120,
+      "default": ""
+    },
+    "subtitle": {
+      "type": "text",
+      "label": "Alt başlık",
+      "max": 200
+    },
+    "button_text": {
+      "type": "text",
+      "label": "Buton yazısı",
+      "max": 40
+    },
+    "button_url": {
+      "type": "url",
+      "label": "Buton bağlantısı",
+      "default": "/ara"
+    }
+  }
+}

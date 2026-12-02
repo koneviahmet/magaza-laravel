@@ -1,0 +1,32 @@
+import { defineConfig } from 'vite';
+import laravel from 'laravel-vite-plugin';
+import { bunny } from 'laravel-vite-plugin/fonts';
+import tailwindcss from '@tailwindcss/vite';
+import { readdirSync, existsSync } from 'node:fs';
+
+// Her tema kendi CSS girişini derler: themes/{slug}/assets/css/theme.css
+const themeEntries = readdirSync('themes', { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => `themes/${d.name}/assets/css/theme.css`)
+    .filter((file) => existsSync(file));
+
+export default defineConfig({
+    plugins: [
+        laravel({
+            input: ['resources/css/app.css', 'resources/js/app.js', 'resources/js/storefront.js', 'resources/css/installer.css', ...themeEntries],
+            refresh: ['themes/**/views/**', 'resources/views/**'],
+            // Yalnızca geçici durum sayfası (@fonts) için; temalar yazı tiplerini @fontsource ile kendileri sunar.
+            fonts: [
+                bunny('Instrument Sans', {
+                    weights: [400, 500, 600],
+                }),
+            ],
+        }),
+        tailwindcss(),
+    ],
+    server: {
+        watch: {
+            ignored: ['**/storage/framework/views/**'],
+        },
+    },
+});

@@ -1,0 +1,12 @@
+{
+  "name": "Özel HTML",
+  "description": "Yalnızca Süper Admin. İçerik temizlenir (betik/olay öznitelikleri silinir).",
+  "icon": "heroicon-o-code-bracket",
+  "super_admin_only": true,
+  "settings": {
+    "html": {
+      "type": "richtext",
+      "label": "HTML"
+    }
+  }
+}

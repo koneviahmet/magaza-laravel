@@ -1,0 +1,70 @@
+{
+  "name": "Sade",
+  "slug": "sade",
+  "version": "1.0.0",
+  "parent": null,
+  "description": "Hızlı, sade ve mobil öncelikli varsayılan tema. Diğer temalar eksik görünümleri bundan alır.",
+  "author": "Çekirdek ekip",
+  "assets": { "css": "assets/css/theme.css" },
+  "fonts": [
+    { "family": "Inter Variable", "role": "body" }
+  ],
+  "settings": {
+    "colors": {
+      "label": "Renkler",
+      "fields": {
+        "primary":    { "type": "color", "default": "#292524", "label": "Ana renk (butonlar)", "token": "--color-primary" },
+        "accent":     { "type": "color", "default": "#b45309", "label": "Vurgu (indirim, rozet)", "token": "--color-accent" },
+        "background": { "type": "color", "default": "#ffffff", "label": "Arka plan", "token": "--color-background" },
+        "surface":    { "type": "color", "default": "#f7f7f5", "label": "Kart / bölüm zemini", "token": "--color-surface" },
+        "foreground": { "type": "color", "default": "#1c1917", "label": "Yazı rengi", "token": "--color-foreground" }
+      }
+    },
+    "typography": {
+      "label": "Yazı tipleri",
+      "fields": {
+        "heading_font": { "type": "font", "default": "Inter Variable", "label": "Başlık yazı tipi", "token": "--font-heading" },
+        "body_font":    { "type": "font", "default": "Inter Variable", "label": "Metin yazı tipi", "token": "--font-body" },
+        "base_size":    { "type": "range", "min": 15, "max": 18, "step": 1, "unit": "px", "default": 16, "label": "Temel yazı boyutu", "token": "--text-base-size" }
+      }
+    },
+    "layout": {
+      "label": "Düzen",
+      "fields": {
+        "radius":        { "type": "select", "options": ["none", "sm", "md", "lg"], "default": "md", "label": "Köşe yuvarlaklığı", "token": "--radius-base", "map": { "none": "0", "sm": "0.125rem", "md": "0.375rem", "lg": "0.75rem" } },
+        "product_grid":  { "type": "select", "options": [2, 3, 4], "default": 4, "label": "Masaüstünde satır başına ürün" },
+        "header_style":  { "type": "select", "options": ["left", "centered"], "default": "left", "label": "Logo konumu" },
+        "sticky_header": { "type": "toggle", "default": true, "label": "Üst menü sabit kalsın" }
+      }
+    },
+    "content": {
+      "label": "Metinler",
+      "fields": {
+        "announcement": { "type": "text", "default": "1.500 ₺ üzeri siparişlerde ücretsiz kargo", "label": "Duyuru çubuğu (boş bırakılırsa gizlenir)" }
+      }
+    }
+  },
+  "regions": {
+    "home": "Ana sayfa",
+    "header_top": "Üst bilgi altı (tüm sayfalar)",
+    "shop_sidebar": "Mağaza kenar çubuğu (kategori, arama)",
+    "product_below": "Ürün açıklaması altı",
+    "footer_top": "Alt bilgi üstü (tüm sayfalar)"
+  },
+  "menus": {
+    "header": "Üst menü",
+    "footer": "Alt bilgi menüsü"
+  },
+  "sections": {
+    "home": ["hero", "usp", "category-showcase", "featured-products", "new-products", "rich-text"]
+  },
+  "default_layout": {
+    "home": [
+      { "type": "hero", "settings": { "title": "El emeği tesbihler", "subtitle": "Kehribar, oltu taşı ve kukadan özenle seçilmiş koleksiyon.", "button_text": "Koleksiyonu keşfet", "button_url": "/ara" } },
+      { "type": "usp", "settings": {} },
+      { "type": "category-showcase", "settings": { "title": "Kategoriler", "limit": 6 } },
+      { "type": "featured-products", "settings": { "title": "Öne çıkanlar", "limit": 8 } },
+      { "type": "new-products", "settings": { "title": "Yeni gelenler", "limit": 8 } }
+    ]
+  }
+}

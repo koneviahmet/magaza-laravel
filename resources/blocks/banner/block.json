@@ -1,0 +1,40 @@
+{
+  "name": "Banner",
+  "description": "Görsel, başlık ve bağlantı",
+  "icon": "heroicon-o-photo",
+  "settings": {
+    "image": {
+      "type": "image",
+      "label": "Görsel (en az 1600 px)"
+    },
+    "title": {
+      "type": "text",
+      "label": "Başlık",
+      "max": 120,
+      "default": ""
+    },
+    "text": {
+      "type": "textarea",
+      "label": "Metin",
+      "max": 300
+    },
+    "button_text": {
+      "type": "text",
+      "label": "Buton yazısı",
+      "max": 40
+    },
+    "button_url": {
+      "type": "url",
+      "label": "Bağlantı"
+    },
+    "align": {
+      "type": "select",
+      "label": "Yazı konumu",
+      "options": {
+        "left": "Sol",
+        "center": "Orta"
+      },
+      "default": "left"
+    }
+  }
+}

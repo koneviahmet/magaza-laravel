@@ -1,0 +1,9 @@
+{
+  "$schema": "../docs/install.schema.json",
+  "site": { "name": "Tesbih Mağazası", "code": "tesbih", "url": "https://www.ornek-alan-adi.com", "currency": "TRY", "locales": "tr", "prefix": "TSB" },
+  "theme": "zarif",
+  "admin": { "name": "Mağaza Sahibi", "email": "sahip@ornek-alan-adi.com", "path": "panel-x7k2m", "password_env": "INSTALL_ADMIN_PASSWORD" },
+  "database": { "host": "127.0.0.1", "port": 3306, "database": "tesbih", "username": "tesbih", "password_env": "DB_PASSWORD", "create": false },
+  "redis": { "host": "127.0.0.1", "port": 6379, "password_env": "REDIS_PASSWORD" },
+  "options": { "demo": false, "categories": true }
+}

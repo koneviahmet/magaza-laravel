@@ -1,0 +1,29 @@
+{
+  "name": "Sıkça sorulan sorular",
+  "icon": "heroicon-o-question-mark-circle",
+  "settings": {
+    "title": {
+      "type": "text",
+      "label": "Başlık",
+      "max": 120,
+      "default": "Sıkça sorulan sorular"
+    },
+    "items": {
+      "type": "repeater",
+      "label": "Sorular",
+      "max_items": 20,
+      "fields": {
+        "q": {
+          "type": "text",
+          "label": "Soru",
+          "max": 200
+        },
+        "a": {
+          "type": "textarea",
+          "label": "Cevap",
+          "max": 1500
+        }
+      }
+    }
+  }
+}
