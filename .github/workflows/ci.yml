@@ -28,7 +28,7 @@ jobs:
           php-version: '8.6'
           extensions: ${{ env.PHP_EXTENSIONS }}
           coverage: none
-      - uses: ramsey/composer-install@v3
+      - uses: ramsey/composer-install@v4
       - run: vendor/bin/pint --test
       - run: vendor/bin/rector process --dry-run --no-progress-bar
 
@@ -42,7 +42,7 @@ jobs:
           php-version: '8.6'
           extensions: ${{ env.PHP_EXTENSIONS }}
           coverage: none
-      - uses: ramsey/composer-install@v3
+      - uses: ramsey/composer-install@v4
       - run: vendor/bin/phpstan analyse --memory-limit=1G --no-progress
 
   tests:
@@ -75,7 +75,7 @@ jobs:
           php-version: ${{ matrix.php }}
           extensions: ${{ env.PHP_EXTENSIONS }}
           coverage: ${{ matrix.php == '8.6' && 'pcov' || 'none' }}
-      - uses: ramsey/composer-install@v3
+      - uses: ramsey/composer-install@v4
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
@@ -152,7 +152,7 @@ jobs:
           php-version: '8.6'
           extensions: ${{ env.PHP_EXTENSIONS }}
           coverage: none
-      - uses: ramsey/composer-install@v3
+      - uses: ramsey/composer-install@v4
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
@@ -180,7 +180,7 @@ jobs:
           php-version: '8.6'
           extensions: ${{ env.PHP_EXTENSIONS }}
           coverage: none
-      - uses: ramsey/composer-install@v3
+      - uses: ramsey/composer-install@v4
       - run: composer audit --no-dev --locked --abandoned=report
       - uses: actions/setup-node@v4
         with:
