@@ -30,7 +30,7 @@ jobs:
     outputs:
       sites: ${{ steps.sites.outputs.sites }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.ref }}
       - id: sites
@@ -49,7 +49,7 @@ jobs:
         site: ${{ fromJson(needs.plan.outputs.sites) }}
     environment: ${{ matrix.site.environment }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.ref }}
       - name: SSH anahtarı
