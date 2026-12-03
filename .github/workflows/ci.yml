@@ -99,7 +99,7 @@ jobs:
         if: matrix.php == '8.6'
         shell: bash # -eo pipefail: tee çıkış kodunu yutmasın
         run: php .github/scripts/coverage-gate.php coverage.xml app/Domain ${{ vars.DOMAIN_COVERAGE_MIN || '80' }} | tee -a "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: matrix.php == '8.6'
         with:
           name: coverage
@@ -163,7 +163,7 @@ jobs:
       - run: npm install --no-save @playwright/test@1.49.1 @axe-core/playwright@4.10.1
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: playwright-report
