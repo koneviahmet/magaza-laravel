@@ -34,7 +34,7 @@
         "driftingly/rector-laravel": "^2.7",
         "fakerphp/faker": "^1.23",
         "larastan/larastan": "^3.15",
-        "laravel-lang/common": "^6.9",
+        "laravel-lang/common": "^20.0",
         "laravel/pail": "^1.2.5",
         "laravel/pao": "^1.0.6",
         "laravel/pint": "^1.27",
